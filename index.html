@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>K&G HOME UPKEEP</title>
+    <style>
+        :root {
+            --bg: #f4f7fb;
+            --text: #2b2b2b;
+            --accent: #3b82f6;
+            --accent-dark: #1e3a8a;
+            --card: #ffffff;
+            --soft: #e5e7eb;
+            --border: #d6dde8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        header {
+            background:
+                linear-gradient(rgba(20, 20, 20, 0.55), rgba(20, 20, 20, 0.45)),
+                url('images/hero.jpg') center/cover;
+            color: white;
+            min-height: 92vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+        }
+
+        nav {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 2rem;
+            background: rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(5px);
+        }
+
+        nav .brand {
+            font-size: 1.3rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+            color: white;
+            height: 80px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1rem;
+        }
+
+        nav a:hover {
+            color: #dbeafe;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin-top: 4rem;
+        }
+
+        .hero-content h1 {
+            font-size: 3.3rem;
+            margin-bottom: 1rem;
+            line-height: 1.15;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 1.7rem;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.95rem 1.5rem;
+            border-radius: 999px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.25s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #3b82f6, #1e3a8a);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--text);
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-2px);
+        }
+
+        main {
+            max-width: 1180px;
+            margin: auto;
+            padding: 3rem 1.2rem;
+        }
+
+        section {
+            margin-bottom: 5rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+            color: var(--accent-dark);
+        }
+
+        .section-text {
+            text-align: center;
+            max-width: 780px;
+            margin: 0 auto 2rem;
+            font-size: 1.05rem;
+        }
+
+        .services-grid,
+        .features-grid,
+        .gallery-grid,
+        .design-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.4rem;
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 1.2rem;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+        }
+
+        .card h3 {
+            margin: 0.9rem 0 0.5rem;
+            color: var(--accent-dark);
+            font-size: 1.25rem;
+        }
+
+        .card p {
+            font-size: 1rem;
+        }
+
+        .about-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .about-image {
+            width: 100%;
+            height: 360px;
+            border-radius: 22px;
+            object-fit: cover;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .gallery-grid img,
+        .design-grid img,
+        .services-grid img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            border-radius: 16px;
+            display: block;
+        }
+
+        .gallery-grid img:hover,
+        .design-grid img:hover,
+        .services-grid img:hover {
+            transform: scale(1.02);
+            transition: 0.25s ease;
+        }
+
+        .contact-box {
+            background: var(--soft);
+            border-radius: 24px;
+            padding: 2.2rem;
+            text-align: center;
+            border: 1px solid var(--border);
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .contact-box p {
+            margin-bottom: 0.6rem;
+            font-size: 1.08rem;
+        }
+
+        form {
+            max-width: 700px;
+            margin: 1.5rem auto 0;
+            text-align: left;
+        }
+
+        form input,
+        form textarea {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        form textarea {
+            min-height: 140px;
+            resize: vertical;
+        }
+
+        .note {
+            text-align: center;
+            margin-top: 1rem;
+            font-weight: bold;
+            color: var(--accent-dark);
+        }
+
+        footer {
+            text-align: center;
+            padding: 1.3rem;
+            background: var(--accent-dark);
+            color: white;
+            margin-top: 2rem;
+        }
+
+        .highlight {
+            color: #93c5fd;
+            font-weight: bold;
+        }
+
+        @media (max-width: 900px) {
+            nav {
+                position: fixed;
+                top: 0;
+                background: #1f2937;
+                flex-direction: column;
+                gap: 0.8rem;
+            }
+
+            header {
+                min-height: auto;
+                padding-top: 2rem;
+                padding-bottom: 4rem;
+            }
+
+            .hero-content {
+                margin-top: 2rem;
+            }
+
+            .hero-content h1 {
+                font-size: 2.3rem;
+            }
+
+            .about-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .about-image {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <nav>
+            <div class="brand" style="display:flex; align-items:center; gap:10px;">
+                <img src="images/logo.png" alt="K&G Logo" style="height:50px;">
+                <span style="color:white; font-weight:bold;">K&G HOME UPKEEP</span>
+            </div>
+            <ul>
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#design">Design</a></li>
+                <li><a href="#contact">Quote</a></li>
+                <li><a href="#reviews">Reviews</a></li>
+            </ul>
+        </nav>
+
+        <div class="hero-content">
+            <h1>Vacation Home Care You Can Trust in the Poconos</h1>
+            <p>
+                Welcome to <span class="highlight">K&G HOME UPKEEP</span>. We specialize in Airbnb and vacation rental
+                upkeep in the Poconos, helping property owners keep their homes clean, maintained, and guest-ready
+                year-round.
+            </p>
+            <div class="buttons">
+                <a class="btn btn-primary" href="#contact">Request an Estimate</a>
+                <a class="btn btn-secondary" href="mailto:kghomeupkeep@gmail.com">Email Us</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section id="about">
+            <h2 class="section-title">About Us</h2>
+            <div class="about-wrapper">
+                <div class="card">
+                    <p>
+                        At <strong>K&G HOME UPKEEP</strong>, we are a family-owned company proudly serving the Poconos.
+                        Our focus is to provide the best service with high quality and fair pricing, making sure every
+                        property we care for is treated with attention, respect, and professionalism.
+                    </p>
+                    <br>
+                    <p>
+                        We specialize in Airbnb and vacation rental upkeep, helping property owners keep their homes
+                        clean, maintained, and ready for guests year-round. From cleaning and grill maintenance to lawn
+                        care, snow services, and design work for home extensions and decks, we are committed to
+                        dependable and professional service every time.
+                    </p>
+                </div>
+
+                <img class="about-image"
+                    src="https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&w=1200&q=80"
+                    alt="Clean and welcoming home interior">
+            </div>
+        </section>
+
+        <section id="services">
+            <h2 class="section-title">Our Services</h2>
+            <p class="section-text">
+                We offer dependable upkeep services for vacation homes and seasonal properties in the Poconos.
+            </p>
+
+            <div class="services-grid">
+                <div class="card">
+                    <img src="images/cleaning.jpg" alt="Airbnb cleaning">
+                    <h3>Airbnb Cleaning</h3>
+                    <p>Reliable cleaning services to keep vacation properties fresh, guest-ready, and well cared for.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <img src="images/grill.jpg" alt="Grill cleaning">
+                    <h3>Grill Cleaning</h3>
+                    <p>Detailed grill cleaning to help outdoor spaces stay neat, safe, and ready to use.</p>
+                </div>
+
+                <div class="card">
+                    <img src="images/lawn.jpg" alt="Lawn care">
+                    <h3>Lawn Care</h3>
+                    <p>Grass cutting and property care to help keep your vacation home neat and attractive.</p>
+                </div>
+
+                <div class="card">
+                    <img src="images/snow.jpg" alt="Snow care">
+                    <h3>Snow Care</h3>
+                    <p>Seasonal snow services to help keep your property accessible, safe, and well maintained.</p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2 class="section-title">Why Choose Us</h2>
+            <div class="features-grid">
+                <div class="card">
+                    <h3>Family-Owned</h3>
+                    <p>We care about every property with a personal touch and strong commitment to service.</p>
+                </div>
+
+                <div class="card">
+                    <h3>High Quality</h3>
+                    <p>We focus on quality work, attention to detail, and dependable results every season.</p>
+                </div>
+
+                <div class="card">
+                    <h3>Fair Pricing</h3>
+                    <p>Our goal is to provide excellent service at a good and honest price.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="gallery">
+            <h2 class="section-title">Gallery</h2>
+            <div class="gallery-grid">
+                <img src="images/kitchen.jpg" alt="Kitchen">
+                <img src="images/livingroom.jpg" alt="Living room">
+                <img src="images/deck.jpg" alt="Deck">
+            </div>
+        </section>
+
+        <section id="design">
+            <h2 class="section-title">Design Services</h2>
+            <div class="design-grid">
+                <div class="card">
+                    <img src="images/design.jpg" alt="Home design plans">
+                    <h3>Home Extensions</h3>
+                    <p>Custom design support for home extensions, additions, and updated layouts.</p>
+                </div>
+
+                <div class="card">
+                    <img src="images/deck.jpg" alt="Deck design">
+                    <h3>Deck Design</h3>
+                    <p>Beautiful outdoor living spaces designed to improve the look and function of your home.</p>
+                </div>
+            </div>
+
+            <p class="note">Design only – No construction</p>
+        </section>
+
+        <section id="contact">
+            <div class="contact-box">
+                <h2 class="section-title">Request an Estimate</h2>
+                <p>Fill out the form below and we will get back to you.</p>
+
+                <form action="https://formsubmit.co/kghomeupkeep@gmail.com" method="POST">
+                    <input type="text" name="name" placeholder="Full Name" required>
+                    <input type="email" name="email" placeholder="Email Address" required>
+                    <input type="tel" name="phone" placeholder="Phone Number" required>
+                    <input type="text" name="service" placeholder="Service Needed (Cleaning, Lawn, Snow, Design)">
+                    <textarea name="message" placeholder="Tell us about your property or request..."
+                        required></textarea>
+
+                    <input type="hidden" name="_captcha" value="false">
+                    <input type="hidden" name="_subject" value="New Estimate Request - K&G HOME UPKEEP">
+
+                    <button type="submit" class="btn btn-primary">Request Estimate</button>
+                </form>
+
+                <br>
+                <p><strong>Email:</strong> <a href="mailto:kghomeupkeep@gmail.com">kghomeupkeep@gmail.com</a></p>
+                <p><strong>Service Area:</strong> The Poconos</p>
+            </div>
+        </section>
+
+        <section id="reviews">
+            <div class="contact-box">
+                <h2 class="section-title">Leave a Review</h2>
+                <p>We appreciate your feedback. If you enjoyed our service, please leave us a review.</p>
+                <br>
+                <a class="btn btn-primary" href="PASTE-YOUR-GOOGLE-REVIEW-LINK-HERE" target="_blank">Leave a Google
+                    Review</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 K&G HOME UPKEEP. All rights reserved.</p>
+    </footer>
+</body>
+
+</html>
